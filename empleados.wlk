@@ -20,7 +20,9 @@ object galvan {
  method sueldo() {
    return sueldo 
  }
-
+ method deuda() {
+   return deuda
+ }
  method pagoDelMesPorGimenez(pago) {
    deuda = deuda - pago
    
@@ -29,7 +31,7 @@ object galvan {
      deuda = 0               
    }
  }
- 
+
 }
 
 object baigorria {
@@ -41,7 +43,7 @@ object baigorria {
   return empanadasVendidas
  }
 
- method ventaDeEmpanadas(cantidad) {
+ method vender(cantidad) {
   empanadasVendidas = empanadasVendidas + cantidad
   sueldo = sueldo + cantidad * 15
  }
