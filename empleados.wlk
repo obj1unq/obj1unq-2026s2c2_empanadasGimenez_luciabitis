@@ -3,7 +3,6 @@ object galvan {
  var sueldo = 15000
  var dinero = 0
  var deuda = 0
- var deudaAnterior = 0 
  
  method gastar(dineroAGastar) {
    dinero = dinero - dineroAGastar
@@ -12,9 +11,16 @@ object galvan {
      dinero = 0
    }
  }
-
+ 
+ method dinero() {
+    return dinero 
+ }
  method aumentoDelMes(aumento) {
   sueldo = sueldo + aumento
+ }
+ 
+ method sueldo(pago){
+  sueldo = pago
  }
 
  method sueldo() {
@@ -23,9 +29,10 @@ object galvan {
  method deuda() {
    return deuda
  }
- method pagoDelMesPorGimenez(pago) {
-   deuda = deuda - pago
+ method cobrar() {
+   dinero = dinero + sueldo
    
+   deuda = deuda - sueldo
    if (deuda < 0) {
      dinero = dinero - deuda 
      deuda = 0               
@@ -52,8 +59,8 @@ object baigorria {
     return sueldo
  }
 
- method pagoDelMesPorGimenez(pago) {
-  pagoDelMes = pagoDelMes + pago
+ method cobrar() {
+  pagoDelMes = pagoDelMes + sueldo
   empanadasVendidas = 0
  }
 
@@ -67,12 +74,19 @@ object gimenez {
    
 
 method pagarEmpleado(empleado){
+    self.validarPago(empleado)
     fondo = fondo - empleado.sueldo()
-    empleado.pagoDelMesPorGimenez(empleado.sueldo())
+    empleado.cobrar()
 }
 
 method fondo() {
     return fondo
 } 
+
+method validarPago(empleado) {
+    if (fondo < empleado.sueldo()){
+    self.error("no hay fondos suficientes" )
+    }
+}  
 
 }
