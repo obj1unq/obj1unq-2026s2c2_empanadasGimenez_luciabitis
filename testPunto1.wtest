@@ -8,8 +8,8 @@ test "punto1: Planteo inicial" {
   assert.equals(12000, baigorria.sueldo())
   assert.equals(20000, galvan.sueldo())
   
-  gimenez.pagarSueldo(baigorria)
-  gimenez.pagarSueldo(galvan)
+  gimenez.pagarEmpleado(baigorria)
+  gimenez.pagarEmpleado(galvan)
   assert.equals(268000, gimenez.fondo())
   
 }

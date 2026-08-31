@@ -1,0 +1,16 @@
+import empleados.*
+
+describe "Test de Gimenez"{
+   test "el fondo de gimenez"{
+        galvan.aumentoDelMes(5000)
+        baigorria.vender(800)
+        gimenez.pagarEmpleado(galvan)
+        gimenez.pagarEmpleado(baigorria)
+        assert.equals(268000, gimenez.fondo())
+   }
+   test "el sueldo de baigorria"{
+        baigorria.vender(800)
+        gimenez.pagarEmpleado(baigorria)
+        assert.equals(12000, baigorria.sueldo())
+   }
+}
